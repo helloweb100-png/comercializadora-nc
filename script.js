@@ -27,7 +27,8 @@
   function applyWA(el) {
     const msg = el.dataset.waMsg || 'Hola, quiero información de Comercializadora NC.';
     const enCatalogo = el.closest('.tile') || el.id === 'cfgCta';
-    if (ENLACE_COMPRA_WEB && enCatalogo) { el.href = ENLACE_COMPRA_WEB; }
+    if (el.dataset.buy) { el.href = el.dataset.buy; }   // enlace de pago directo (Stripe) del cliente
+    else if (ENLACE_COMPRA_WEB && enCatalogo) { el.href = ENLACE_COMPRA_WEB; }
     else { el.href = waLink(msg); }
     el.target = '_blank';
     el.rel = 'noopener';
@@ -460,7 +461,7 @@
       tween(price);
       if (wm) { wm.classList.add('swap'); setTimeout(() => { wm.textContent = mg + ' MG'; wm.classList.remove('swap'); }, RM ? 0 : 200); }
       if (ctaT) ctaT.textContent = `Quiero Tirzepatide de ${mg} mg`;
-      if (cta) { cta.dataset.waMsg = `Hola, quiero Tirzepatide de ${mg} mg ($${fmt(price)} MXN). ¿Me ayudan con mi pedido?`; if (WA) applyWA(cta); }
+      if (cta) { cta.dataset.waMsg = `Hola, quiero Tirzepatide de ${mg} mg ($${fmt(price)} MXN). ¿Me ayudan con mi pedido?`; cta.dataset.buy = b.dataset.buy || ''; if (WA) applyWA(cta); }
       const sel = $('#f-mg'); if (sel) sel.value = mg;
       if (focus) b.focus();
     }
